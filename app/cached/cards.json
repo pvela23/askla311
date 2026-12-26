@@ -1,0 +1,2191 @@
+{
+ "run_day": "December 24, 2026",
+ "data_through": "December 21, 2026",
+ "source_report": "benchmark/runs/reviewer_v3_openrouter_rep1_2026-12-24.md",
+ "code_version": "264d309",
+ "cards": [
+  {
+   "id": "complaints",
+   "benchmark_q": 1,
+   "badge": "ok",
+   "question": "What do people in LA complain about most this year?",
+   "answer": "Illegal dumping, by a wide margin. Residents have reported it 465,779 times in 2026, more than twice as often as graffiti, which comes second.",
+   "chart_title": "Complaints in 2026, top ten types",
+   "notes": [
+    "December is only counted through the 21st.",
+    "Information calls and booked bulky-item pickups are left out, because they are not complaints.",
+    "Graffiti counts are resident reports only, not jobs logged by city crews."
+   ],
+   "dates": "January 1 to December 21, 2026",
+   "rows": "952,016 across these ten types",
+   "review": "The AI reviewer approved the first draft.",
+   "queries": {
+    "top10": {
+     "purpose": "Top 10 complaint types in 2026 (resident_complaints view)",
+     "sql": "SELECT RequestType, count(*) AS complaints\nFROM resident_complaints\nWHERE CreatedDate >= '2026-01-01' AND CreatedDate < '2027-01-01'\nGROUP BY RequestType\nORDER BY complaints DESC\nLIMIT 10;",
+     "columns": [
+      "RequestType",
+      "complaints"
+     ],
+     "rows": [
+      [
+       "Illegal Dumping Item Pickup",
+       465779
+      ],
+      [
+       "Graffiti Removal",
+       189318
+      ],
+      [
+       "Homeless Encampment",
+       98309
+      ],
+      [
+       "Street Pavement Issues",
+       46523
+      ],
+      [
+       "Streetlight Repair Services",
+       39319
+      ],
+      [
+       "Dead Animal Removal",
+       33583
+      ],
+      [
+       "Landscape Maintenance",
+       23881
+      ],
+      [
+       "Dockless Mobility Enforcement",
+       22942
+      ],
+      [
+       "Obstructions",
+       18305
+      ],
+      [
+       "Tree Emergency",
+       14057
+      ]
+     ],
+     "row_count": 10
+    }
+   },
+   "sql": [
+    "SELECT RequestType, count(*) AS complaints\nFROM resident_complaints\nWHERE CreatedDate >= '2026-01-01' AND CreatedDate < '2027-01-01'\nGROUP BY RequestType\nORDER BY complaints DESC\nLIMIT 10;"
+   ],
+   "chart": {
+    "title": "Complaints in 2026, top ten types",
+    "unit": "count",
+    "groups": [
+     {
+      "name": "Illegal dumping",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 465779
+       }
+      ]
+     },
+     {
+      "name": "Graffiti",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 189318
+       }
+      ]
+     },
+     {
+      "name": "Homeless encampments",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 98309
+       }
+      ]
+     },
+     {
+      "name": "Street pavement",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 46523
+       }
+      ]
+     },
+     {
+      "name": "Streetlight repair",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 39319
+       }
+      ]
+     },
+     {
+      "name": "Dead animals",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 33583
+       }
+      ]
+     },
+     {
+      "name": "Landscape maintenance",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 23881
+       }
+      ]
+     },
+     {
+      "name": "Scooters and bikes",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 22942
+       }
+      ]
+     },
+     {
+      "name": "Obstructions",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 18305
+       }
+      ]
+     },
+     {
+      "name": "Tree emergencies",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 14057
+       }
+      ]
+     }
+    ]
+   },
+   "checks": [
+    {
+     "where": "answer",
+     "shown": "465,779",
+     "what": "Illegal Dumping Item Pickup, 2026",
+     "query": "465,779",
+     "ok": true
+    },
+    {
+     "where": "answer",
+     "shown": "2026",
+     "what": "the year asked about",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "answer",
+     "shown": "more than twice as often as graffiti",
+     "what": "claim",
+     "query": "465,779 / 189,318 = 2.46",
+     "ok": true
+    },
+    {
+     "where": "answer",
+     "shown": "graffiti, which comes second",
+     "what": "claim",
+     "query": "second row: Graffiti Removal",
+     "ok": true
+    },
+    {
+     "where": "rows",
+     "shown": "952,016",
+     "what": "sum of the ten rows",
+     "query": "952,016",
+     "ok": true
+    },
+    {
+     "where": "note 1",
+     "shown": "21",
+     "what": "last day of data (2026-12-21)",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "dates",
+     "shown": "1",
+     "what": "the query starts 2026-01-01",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "dates",
+     "shown": "21",
+     "what": "last day of data (2026-12-21)",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "dates",
+     "shown": "2026",
+     "what": "the year asked about",
+     "query": "—",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "pothole_waits",
+   "benchmark_q": 7,
+   "badge": "ok",
+   "question": "Which areas wait longest for pothole fixes?",
+   "answer": "Mid City waits longest. The typical street repair there takes 15 days, followed by Hollywood Studio District at about 12.",
+   "chart_title": "Typical wait for a street repair, five slowest areas",
+   "notes": [
+    "The city groups potholes with cracks and other broken pavement, so this covers all of them.",
+    "Requests still open are not counted, so real waits are likely longer.",
+    "Only areas with at least 100 finished repairs are ranked."
+   ],
+   "dates": "March 28, 2025 to December 21, 2026",
+   "rows": "3,159 finished requests in these five areas",
+   "review": "The AI reviewer approved the first draft.",
+   "queries": {
+    "areas": {
+     "purpose": "Find areas with longest wait times for Street Pavement Issues (pothole-related requests)",
+     "sql": "WITH waits AS (\n    SELECT \n        COALESCE(NCName, '(no neighborhood)') AS area,\n        COUNT(*) AS used_for_wait,\n        MEDIAN(wait_days) AS typical_wait_days\n    FROM wait_cases\n    WHERE RequestType = 'Street Pavement Issues'\n    GROUP BY 1\n),\ntotals AS (\n    SELECT \n        COALESCE(NCName, '(no neighborhood)') AS area,\n        COUNT(*) AS all_requests,\n        COUNT(*) FILTER (WHERE ClosedDate IS NULL) AS still_open,\n        COUNT(*) FILTER (WHERE ResolutionCode = 'QC-Item Not Out') AS item_not_out\n    FROM resident_cases\n    WHERE RequestType = 'Street Pavement Issues'\n    GROUP BY 1\n)\nSELECT \n    t.area,\n    t.all_requests,\n    COALESCE(w.used_for_wait, 0) AS used_for_wait,\n    ROUND(w.typical_wait_days, 1) AS typical_wait_days,\n    ROUND(100.0 * t.still_open / t.all_requests, 1) AS pct_still_open,\n    ROUND(100.0 * t.item_not_out / t.all_requests, 1) AS pct_item_not_out,\n    COALESCE(w.used_for_wait, 0) < 100 AS small_sample\nFROM totals t\nLEFT JOIN waits w USING (area)\nORDER BY small_sample, typical_wait_days DESC NULLS LAST;",
+     "columns": [
+      "area",
+      "all_requests",
+      "used_for_wait",
+      "typical_wait_days",
+      "pct_still_open",
+      "pct_item_not_out",
+      "small_sample"
+     ],
+     "rows": [
+      [
+       "MID CITY NC",
+       650,
+       510,
+       15.0,
+       4.8,
+       0.0,
+       false
+      ],
+      [
+       "HOLLYWOOD STUDIO DISTRICT NC",
+       463,
+       372,
+       12.2,
+       7.6,
+       0.0,
+       false
+      ],
+      [
+       "P.I.C.O. NC",
+       563,
+       462,
+       12.1,
+       4.6,
+       0.0,
+       false
+      ],
+      [
+       "GREATER WILSHIRE NC",
+       1091,
+       872,
+       12.0,
+       6.9,
+       0.0,
+       false
+      ],
+      [
+       "BOYLE HEIGHTS NC",
+       1110,
+       943,
+       11.7,
+       7.1,
+       0.0,
+       false
+      ],
+      [
+       "UNITED NEIGHBORHOODS NC",
+       653,
+       531,
+       11.1,
+       8.9,
+       0.0,
+       false
+      ],
+      [
+       "COMMUNITY AND NEIGHBORS FOR NINTH DISTRICT UNITY (CANNDU)",
+       870,
+       753,
+       11.1,
+       4.9,
+       0.0,
+       false
+      ],
+      [
+       "ZAPATA-KING NC",
+       489,
+       397,
+       11.0,
+       8.8,
+       0.0,
+       false
+      ],
+      [
+       "VOICES NC",
+       410,
+       335,
+       11.0,
+       7.8,
+       0.0,
+       false
+      ],
+      [
+       "WEST ADAMS NC",
+       458,
+       383,
+       10.9,
+       6.1,
+       0.0,
+       false
+      ],
+      [
+       "CENTRAL ALAMEDA NC",
+       419,
+       350,
+       10.9,
+       6.4,
+       0.0,
+       false
+      ],
+      [
+       "MID CITY WEST CC",
+       1603,
+       1167,
+       10.8,
+       7.9,
+       0.0,
+       false
+      ],
+      [
+       "OLYMPIC PARK NC",
+       238,
+       161,
+       10.8,
+       8.8,
+       0.0,
+       false
+      ],
+      [
+       "CENTRAL HOLLYWOOD NC",
+       627,
+       403,
+       10.7,
+       7.0,
+       0.0,
+       false
+      ],
+      [
+       "WILSHIRE CENTER - KOREATOWN NC",
+       1124,
+       856,
+       10.7,
+       9.5,
+       0.0,
+       false
+      ],
+      [
+       "DOWNTOWN LOS ANGELES",
+       1911,
+       1555,
+       10.4,
+       7.5,
+       0.0,
+       false
+      ],
+      [
+       "RAMPART VILLAGE NC",
+       236,
+       197,
+       10.1,
+       5.9,
+       0.0,
+       false
+      ],
+      [
+       "EMPOWERMENT CONGRESS NORTH AREA NC",
+       562,
+       420,
+       10.0,
+       12.6,
+       0.0,
+       false
+      ],
+      [
+       "MACARTHUR PARK NC",
+       193,
+       152,
+       10.0,
+       10.9,
+       0.0,
+       false
+      ],
+      [
+       "SOUTH CENTRAL NC",
+       733,
+       576,
+       9.8,
+       7.4,
+       0.0,
+       false
+      ],
+      [
+       "HOLLYWOOD HILLS WEST NC",
+       1488,
+       1156,
+       9.7,
+       8.1,
+       0.0,
+       false
+      ],
+      [
+       "WESTLAKE SOUTH NC",
+       334,
+       209,
+       9.5,
+       9.0,
+       0.0,
+       false
+      ],
+      [
+       "EMPOWERMENT CONGRESS WEST AREA NDC",
+       847,
+       677,
+       9.1,
+       5.8,
+       0.0,
+       false
+      ],
+      [
+       "SOUTH ROBERTSON NC",
+       995,
+       840,
+       9.0,
+       8.5,
+       0.0,
+       false
+      ],
+      [
+       "PALMS NC",
+       433,
+       389,
+       8.9,
+       8.5,
+       0.0,
+       false
+      ],
+      [
+       "LINCOLN HEIGHTS NC",
+       600,
+       555,
+       8.9,
+       4.8,
+       0.0,
+       false
+      ],
+      [
+       "PICO UNION NC",
+       456,
+       357,
+       8.8,
+       6.6,
+       0.0,
+       false
+      ],
+      [
+       "ARTS DISTRICT LITTLE TOKYO NC",
+       135,
+       112,
+       8.1,
+       7.4,
+       0.0,
+       false
+      ],
+      [
+       "VENICE NC",
+       993,
+       883,
+       8.1,
+       9.7,
+       0.0,
+       false
+      ],
+      [
+       "EMPOWERMENT CONGRESS CENTRAL AREA NC",
+       1007,
+       713,
+       8.0,
+       16.5,
+       0.0,
+       false
+      ],
+      [
+       "HOLLYWOOD UNITED NC",
+       502,
+       369,
+       8.0,
+       11.4,
+       0.0,
+       false
+      ],
+      [
+       "MAR VISTA NC",
+       1188,
+       1039,
+       7.9,
+       11.0,
+       0.0,
+       false
+      ],
+      [
+       "(no neighborhood)",
+       3633,
+       2303,
+       7.9,
+       16.1,
+       0.0,
+       false
+      ],
+      [
+       "LA-32 NC",
+       945,
+       837,
+       7.6,
+       7.8,
+       0.0,
+       false
+      ],
+      [
+       "EAST HOLLYWOOD NC",
+       382,
+       239,
+       7.5,
+       14.4,
+       0.0,
+       false
+      ],
+      [
+       "ELYSIAN VALLEY RIVERSIDE NC",
+       137,
+       110,
+       7.4,
+       13.1,
+       0.0,
+       false
+      ],
+      [
+       "BEL AIR-BEVERLY CREST NC",
+       1849,
+       1360,
+       7.1,
+       5.5,
+       0.0,
+       false
+      ],
+      [
+       "DEL REY NC",
+       599,
+       528,
+       7.0,
+       10.0,
+       0.0,
+       false
+      ],
+      [
+       "SHERMAN OAKS NC",
+       2535,
+       1893,
+       7.0,
+       10.6,
+       0.0,
+       false
+      ],
+      [
+       "EAGLE ROCK NC",
+       319,
+       224,
+       7.0,
+       15.7,
+       0.0,
+       false
+      ],
+      [
+       "SILVER LAKE NC",
+       668,
+       488,
+       6.9,
+       12.6,
+       0.0,
+       false
+      ],
+      [
+       "EMPOWERMENT CONGRESS SOUTHWEST AREA NDC",
+       892,
+       771,
+       6.9,
+       4.0,
+       0.0,
+       false
+      ],
+      [
+       "LOS FELIZ NC",
+       455,
+       330,
+       6.9,
+       10.1,
+       0.0,
+       false
+      ],
+      [
+       "PARK MESA HEIGHTS NC",
+       683,
+       542,
+       6.8,
+       9.8,
+       0.0,
+       false
+      ],
+      [
+       "ARLETA NC",
+       576,
+       475,
+       6.8,
+       6.4,
+       0.0,
+       false
+      ],
+      [
+       "ATWATER VILLAGE NC",
+       371,
+       267,
+       6.8,
+       10.0,
+       0.0,
+       false
+      ],
+      [
+       "ECHO PARK NC",
+       848,
+       622,
+       6.5,
+       10.6,
+       0.0,
+       false
+      ],
+      [
+       "NORTH WESTWOOD NC",
+       383,
+       293,
+       6.4,
+       5.7,
+       0.0,
+       false
+      ],
+      [
+       "STUDIO CITY NC",
+       1635,
+       1357,
+       6.2,
+       6.9,
+       0.0,
+       false
+      ],
+      [
+       "HISTORIC HIGHLAND PARK NC",
+       407,
+       306,
+       6.2,
+       14.7,
+       0.0,
+       false
+      ],
+      [
+       "WESTCHESTER/PLAYA NC",
+       4397,
+       4062,
+       6.2,
+       3.7,
+       0.0,
+       false
+      ],
+      [
+       "WEST LOS ANGELES SAWTELLE NC",
+       1119,
+       838,
+       6.1,
+       12.1,
+       0.0,
+       false
+      ],
+      [
+       "SYLMAR NC",
+       1108,
+       913,
+       6.0,
+       5.9,
+       0.0,
+       false
+      ],
+      [
+       "NORTH HILLS EAST NC",
+       389,
+       324,
+       6.0,
+       6.9,
+       0.0,
+       false
+      ],
+      [
+       "GREATER TOLUCA LAKE NC",
+       272,
+       242,
+       6.0,
+       5.9,
+       0.0,
+       false
+      ],
+      [
+       "ENCINO NC",
+       2177,
+       1898,
+       6.0,
+       4.7,
+       0.0,
+       false
+      ],
+      [
+       "HARBOR GATEWAY SOUTH NC",
+       388,
+       368,
+       5.9,
+       3.9,
+       0.0,
+       false
+      ],
+      [
+       "HARBOR GATEWAY NORTH NC",
+       586,
+       530,
+       5.9,
+       5.5,
+       0.0,
+       false
+      ],
+      [
+       "ARROYO SECO NC",
+       256,
+       203,
+       5.8,
+       11.7,
+       0.0,
+       false
+      ],
+      [
+       "GREATER CYPRESS PARK NC",
+       211,
+       174,
+       5.8,
+       7.1,
+       0.0,
+       false
+      ],
+      [
+       "WESTWOOD NC",
+       964,
+       722,
+       5.7,
+       7.9,
+       0.0,
+       false
+      ],
+      [
+       "HISTORIC CULTURAL NORTH NC",
+       270,
+       226,
+       5.7,
+       13.3,
+       0.0,
+       false
+      ],
+      [
+       "NOHO WEST NC",
+       367,
+       259,
+       5.7,
+       8.2,
+       0.0,
+       false
+      ],
+      [
+       "GLASSELL PARK NC",
+       277,
+       222,
+       5.6,
+       9.7,
+       0.0,
+       false
+      ],
+      [
+       "SUNLAND-TUJUNGA NC",
+       818,
+       666,
+       5.5,
+       9.0,
+       0.0,
+       false
+      ],
+      [
+       "WATTS NC",
+       315,
+       261,
+       5.3,
+       13.3,
+       0.0,
+       false
+      ],
+      [
+       "PACOIMA NC",
+       905,
+       809,
+       5.3,
+       4.1,
+       0.0,
+       false
+      ],
+      [
+       "MISSION HILLS NC",
+       622,
+       499,
+       5.3,
+       9.0,
+       0.0,
+       false
+      ],
+      [
+       "TARZANA NC",
+       1406,
+       1179,
+       5.2,
+       7.3,
+       0.0,
+       false
+      ],
+      [
+       "WOODLAND HILLS-WARNER CENTER NC",
+       2418,
+       2032,
+       5.2,
+       3.7,
+       0.0,
+       false
+      ],
+      [
+       "RESEDA NC",
+       1755,
+       1422,
+       5.1,
+       12.2,
+       0.0,
+       false
+      ],
+      [
+       "VAN NUYS NC",
+       1833,
+       1381,
+       5.1,
+       4.3,
+       0.0,
+       false
+      ],
+      [
+       "SUN VALLEY AREA NC",
+       1205,
+       1024,
+       4.9,
+       5.7,
+       0.0,
+       false
+      ],
+      [
+       "EMPOWERMENT CONGRESS SOUTHEAST AREA NDC",
+       891,
+       805,
+       4.9,
+       6.3,
+       0.0,
+       false
+      ],
+      [
+       "FOOTHILL TRAILS DISTRICT NC",
+       625,
+       537,
+       4.9,
+       6.1,
+       0.0,
+       false
+      ],
+      [
+       "WEST HILLS NC",
+       731,
+       572,
+       4.8,
+       7.0,
+       0.0,
+       false
+      ],
+      [
+       "WESTSIDE NC",
+       1092,
+       932,
+       4.8,
+       7.8,
+       0.0,
+       false
+      ],
+      [
+       "PORTER RANCH NC",
+       363,
+       314,
+       4.6,
+       4.4,
+       0.0,
+       false
+      ],
+      [
+       "PANORAMA CITY NC",
+       643,
+       514,
+       4.3,
+       9.0,
+       0.0,
+       false
+      ],
+      [
+       "GREATER VALLEY GLEN",
+       770,
+       640,
+       4.2,
+       7.4,
+       0.0,
+       false
+      ],
+      [
+       "CANOGA PARK NC",
+       868,
+       676,
+       4.2,
+       9.4,
+       0.0,
+       false
+      ],
+      [
+       "NORTHRIDGE SOUTH NC",
+       903,
+       745,
+       4.2,
+       6.5,
+       0.0,
+       false
+      ],
+      [
+       "GRANADA HILLS NORTH NC",
+       727,
+       615,
+       4.2,
+       3.3,
+       0.0,
+       false
+      ],
+      [
+       "GRANADA HILLS SOUTH NC",
+       1127,
+       1021,
+       4.2,
+       3.8,
+       0.0,
+       false
+      ],
+      [
+       "NORTHRIDGE EAST NC",
+       721,
+       659,
+       4.2,
+       3.3,
+       0.0,
+       false
+      ],
+      [
+       "LAKE BALBOA NC",
+       1580,
+       1238,
+       4.2,
+       8.9,
+       0.0,
+       false
+      ],
+      [
+       "NORTH HILLS WEST NC",
+       535,
+       471,
+       4.1,
+       3.4,
+       0.0,
+       false
+      ],
+      [
+       "NC VALLEY VILLAGE",
+       421,
+       345,
+       4.0,
+       5.7,
+       0.0,
+       false
+      ],
+      [
+       "NOHO NC",
+       1060,
+       899,
+       4.0,
+       6.3,
+       0.0,
+       false
+      ],
+      [
+       "WINNETKA NC",
+       945,
+       730,
+       3.9,
+       7.7,
+       0.0,
+       false
+      ],
+      [
+       "HARBOR CITY NC",
+       352,
+       294,
+       3.8,
+       7.1,
+       0.0,
+       false
+      ],
+      [
+       "NORTH HOLLYWOOD NORTH EAST NC",
+       906,
+       763,
+       3.5,
+       7.3,
+       0.0,
+       false
+      ],
+      [
+       "WILMINGTON NC",
+       822,
+       653,
+       3.2,
+       9.7,
+       0.0,
+       false
+      ],
+      [
+       "CHATSWORTH NC",
+       1003,
+       833,
+       3.2,
+       4.2,
+       0.0,
+       false
+      ],
+      [
+       "NORTHWEST SAN PEDRO NC",
+       320,
+       258,
+       2.9,
+       6.6,
+       0.0,
+       false
+      ],
+      [
+       "COASTAL SAN PEDRO NC",
+       425,
+       341,
+       2.7,
+       7.3,
+       0.0,
+       false
+      ],
+      [
+       "NORTHRIDGE WEST NC",
+       494,
+       418,
+       2.7,
+       5.9,
+       0.0,
+       false
+      ],
+      [
+       "CENTRAL SAN PEDRO NC",
+       419,
+       351,
+       2.3,
+       7.6,
+       0.0,
+       false
+      ],
+      [
+       "WESTLAKE NORTH NC",
+       107,
+       84,
+       17.9,
+       12.1,
+       0.0,
+       true
+      ],
+      [
+       "HERMON NC",
+       72,
+       66,
+       6.9,
+       5.6,
+       0.0,
+       true
+      ]
+     ],
+     "row_count": 100
+    }
+   },
+   "sql": [
+    "WITH waits AS (\n    SELECT \n        COALESCE(NCName, '(no neighborhood)') AS area,\n        COUNT(*) AS used_for_wait,\n        MEDIAN(wait_days) AS typical_wait_days\n    FROM wait_cases\n    WHERE RequestType = 'Street Pavement Issues'\n    GROUP BY 1\n),\ntotals AS (\n    SELECT \n        COALESCE(NCName, '(no neighborhood)') AS area,\n        COUNT(*) AS all_requests,\n        COUNT(*) FILTER (WHERE ClosedDate IS NULL) AS still_open,\n        COUNT(*) FILTER (WHERE ResolutionCode = 'QC-Item Not Out') AS item_not_out\n    FROM resident_cases\n    WHERE RequestType = 'Street Pavement Issues'\n    GROUP BY 1\n)\nSELECT \n    t.area,\n    t.all_requests,\n    COALESCE(w.used_for_wait, 0) AS used_for_wait,\n    ROUND(w.typical_wait_days, 1) AS typical_wait_days,\n    ROUND(100.0 * t.still_open / t.all_requests, 1) AS pct_still_open,\n    ROUND(100.0 * t.item_not_out / t.all_requests, 1) AS pct_item_not_out,\n    COALESCE(w.used_for_wait, 0) < 100 AS small_sample\nFROM totals t\nLEFT JOIN waits w USING (area)\nORDER BY small_sample, typical_wait_days DESC NULLS LAST;"
+   ],
+   "chart": {
+    "title": "Typical wait for a street repair, five slowest areas",
+    "unit": "days",
+    "groups": [
+     {
+      "name": "Mid City",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 15.0
+       }
+      ]
+     },
+     {
+      "name": "Hollywood Studio District",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 12.2
+       }
+      ]
+     },
+     {
+      "name": "P.I.C.O.",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 12.1
+       }
+      ]
+     },
+     {
+      "name": "Greater Wilshire",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 12.0
+       }
+      ]
+     },
+     {
+      "name": "Boyle Heights",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 11.7
+       }
+      ]
+     }
+    ]
+   },
+   "checks": [
+    {
+     "where": "answer",
+     "shown": "15",
+     "what": "Mid City typical wait, days",
+     "query": "15",
+     "ok": true
+    },
+    {
+     "where": "answer",
+     "shown": "12",
+     "what": "Hollywood Studio District typical wait, days (\"about 12\")",
+     "query": "12.2",
+     "ok": true
+    },
+    {
+     "where": "rows",
+     "shown": "3,159",
+     "what": "usable waits in the five areas",
+     "query": "3,159",
+     "ok": true
+    },
+    {
+     "where": "note 3",
+     "shown": "100",
+     "what": "the ranking minimum (quirks §9); each of the five has ≥ 100 usable waits",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "dates",
+     "shown": "28",
+     "what": "first day of data (2025-03-28)",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "dates",
+     "shown": "2025",
+     "what": "first day of data (2025-03-28)",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "dates",
+     "shown": "21",
+     "what": "last day of data (2026-12-21)",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "dates",
+     "shown": "2026",
+     "what": "last day of data (2026-12-21)",
+     "query": "—",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "dumping_speed",
+   "benchmark_q": 8,
+   "badge": "ok",
+   "question": "Is the city picking up illegal dumping faster than last year?",
+   "answer": "Yes. The typical pickup took 1.8 days in April to November 2026, down from 2.9 days in the same months of 2025.",
+   "chart_title": "Typical wait for a pickup, April to November",
+   "notes": [
+    "Crews found nothing to pick up in about 26% of requests in 2025 and 27% in 2026. Those are not counted in the wait.",
+    "Only April to November is compared, because early 2025 is missing from the data.",
+    "Fewer than 1% of the April to November 2026 requests are still open."
+   ],
+   "dates": "April to November, 2025 and 2026",
+   "rows": "221,632 in 2025 and 220,682 in 2026",
+   "review": "A safety check blocked one faulty query before it ran. The reviewer sent the first draft back once, then approved the second.",
+   "queries": {
+    "monthly": {
+     "purpose": "Get monthly median wait days and still-open share for Illegal Dumping Item Pickup, April-November 2025 vs 2026",
+     "sql": "WITH wait_data AS (\n    SELECT \n        EXTRACT(YEAR FROM CreatedDate) AS year,\n        EXTRACT(MONTH FROM CreatedDate) AS month,\n        COUNT(*) AS used_for_wait,\n        MEDIAN(wait_days) AS typical_wait_days\n    FROM wait_cases\n    WHERE RequestType = 'Illegal Dumping Item Pickup'\n      AND (\n          (CreatedDate >= '2025-04-01' AND CreatedDate < '2025-12-01')\n       OR (CreatedDate >= '2026-04-01' AND CreatedDate < '2026-12-01')\n      )\n    GROUP BY 1, 2\n),\nopen_data AS (\n    SELECT \n        EXTRACT(YEAR FROM CreatedDate) AS year,\n        EXTRACT(MONTH FROM CreatedDate) AS month,\n        COUNT(*) AS all_requests,\n        COUNT(*) FILTER (WHERE ClosedDate IS NULL) AS still_open\n    FROM resident_cases\n    WHERE RequestType = 'Illegal Dumping Item Pickup'\n      AND (\n          (CreatedDate >= '2025-04-01' AND CreatedDate < '2025-12-01')\n       OR (CreatedDate >= '2026-04-01' AND CreatedDate < '2026-12-01')\n      )\n    GROUP BY 1, 2\n)\nSELECT \n    w.year,\n    w.month,\n    w.used_for_wait,\n    ROUND(w.typical_wait_days, 1) AS typical_wait_days,\n    o.all_requests,\n    o.still_open,\n    ROUND(100.0 * o.still_open / o.all_requests, 1) AS pct_still_open\nFROM wait_data w\nJOIN open_data o USING (year, month)\nORDER BY w.year, w.month;",
+     "columns": [
+      "year",
+      "month",
+      "used_for_wait",
+      "typical_wait_days",
+      "all_requests",
+      "still_open",
+      "pct_still_open"
+     ],
+     "rows": [
+      [
+       2025,
+       4,
+       27132,
+       2.2,
+       38240,
+       748,
+       2.0
+      ],
+      [
+       2025,
+       5,
+       26930,
+       1.9,
+       37759,
+       567,
+       1.5
+      ],
+      [
+       2025,
+       6,
+       27030,
+       2.0,
+       37705,
+       872,
+       2.3
+      ],
+      [
+       2025,
+       7,
+       31004,
+       2.8,
+       43928,
+       1311,
+       3.0
+      ],
+      [
+       2025,
+       8,
+       29068,
+       3.8,
+       42370,
+       1164,
+       2.7
+      ],
+      [
+       2025,
+       9,
+       30114,
+       3.9,
+       44551,
+       658,
+       1.5
+      ],
+      [
+       2025,
+       10,
+       27842,
+       3.8,
+       41012,
+       585,
+       1.4
+      ],
+      [
+       2025,
+       11,
+       22512,
+       3.1,
+       33044,
+       1264,
+       3.8
+      ],
+      [
+       2026,
+       4,
+       27637,
+       1.8,
+       38747,
+       139,
+       0.4
+      ],
+      [
+       2026,
+       5,
+       27897,
+       1.8,
+       38528,
+       202,
+       0.5
+      ],
+      [
+       2026,
+       6,
+       27873,
+       1.7,
+       40254,
+       333,
+       0.8
+      ],
+      [
+       2026,
+       7,
+       29051,
+       1.7,
+       42113,
+       391,
+       0.9
+      ],
+      [
+       2026,
+       8,
+       28465,
+       1.8,
+       43313,
+       249,
+       0.6
+      ],
+      [
+       2026,
+       9,
+       29256,
+       1.9,
+       42523,
+       119,
+       0.3
+      ],
+      [
+       2026,
+       10,
+       26328,
+       1.8,
+       40021,
+       287,
+       0.7
+      ],
+      [
+       2026,
+       11,
+       24175,
+       1.8,
+       35385,
+       127,
+       0.4
+      ]
+     ],
+     "row_count": 16
+    },
+    "yearly": {
+     "purpose": "Overall median wait for Illegal Dumping Item Pickup, April-November 2025 vs 2026",
+     "sql": "SELECT \n    EXTRACT(YEAR FROM CreatedDate) AS year,\n    COUNT(*) AS used_for_wait,\n    MEDIAN(wait_days) AS typical_wait_days\nFROM wait_cases\nWHERE RequestType = 'Illegal Dumping Item Pickup'\n  AND (\n      (CreatedDate >= '2025-04-01' AND CreatedDate < '2025-12-01')\n   OR (CreatedDate >= '2026-04-01' AND CreatedDate < '2026-12-01')\n  )\nGROUP BY 1;",
+     "columns": [
+      "year",
+      "used_for_wait",
+      "typical_wait_days"
+     ],
+     "rows": [
+      [
+       2025,
+       221632,
+       2.880798611111111
+      ],
+      [
+       2026,
+       220682,
+       1.7886574074074075
+      ]
+     ],
+     "row_count": 2
+    },
+    "not_out": {
+     "purpose": "Item-not-out share for Illegal Dumping Item Pickup, April-November 2025 vs 2026",
+     "sql": "SELECT \n    EXTRACT(YEAR FROM CreatedDate) AS year,\n    COUNT(*) AS all_requests,\n    COUNT(*) FILTER (WHERE ResolutionCode = 'QC-Item Not Out') AS item_not_out,\n    ROUND(100.0 * COUNT(*) FILTER (WHERE ResolutionCode = 'QC-Item Not Out') / COUNT(*), 1) AS pct_item_not_out\nFROM resident_cases\nWHERE RequestType = 'Illegal Dumping Item Pickup'\n  AND (\n      (CreatedDate >= '2025-04-01' AND CreatedDate < '2025-12-01')\n   OR (CreatedDate >= '2026-04-01' AND CreatedDate < '2026-12-01')\n  )\nGROUP BY 1;",
+     "columns": [
+      "year",
+      "all_requests",
+      "item_not_out",
+      "pct_item_not_out"
+     ],
+     "rows": [
+      [
+       2025,
+       318609,
+       82129,
+       25.8
+      ],
+      [
+       2026,
+       320884,
+       85441,
+       26.6
+      ]
+     ],
+     "row_count": 2
+    }
+   },
+   "sql": [
+    "SELECT \n    EXTRACT(YEAR FROM CreatedDate) AS year,\n    COUNT(*) AS used_for_wait,\n    MEDIAN(wait_days) AS typical_wait_days\nFROM wait_cases\nWHERE RequestType = 'Illegal Dumping Item Pickup'\n  AND (\n      (CreatedDate >= '2025-04-01' AND CreatedDate < '2025-12-01')\n   OR (CreatedDate >= '2026-04-01' AND CreatedDate < '2026-12-01')\n  )\nGROUP BY 1;"
+   ],
+   "chart": {
+    "title": "Typical wait for a pickup, April to November",
+    "unit": "days",
+    "groups": [
+     {
+      "name": "2025",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 2.880798611111111,
+        "year": 2025
+       }
+      ]
+     },
+     {
+      "name": "2026",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 1.7886574074074075,
+        "year": 2026
+       }
+      ]
+     }
+    ]
+   },
+   "checks": [
+    {
+     "where": "answer",
+     "shown": "1.8",
+     "what": "typical wait Apr–Nov 2026, days",
+     "query": "1.7887",
+     "ok": true
+    },
+    {
+     "where": "answer",
+     "shown": "2.9",
+     "what": "typical wait Apr–Nov 2025, days",
+     "query": "2.8808",
+     "ok": true
+    },
+    {
+     "where": "answer",
+     "shown": "2026",
+     "what": "the later year compared",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "answer",
+     "shown": "2025",
+     "what": "the earlier year compared",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "rows",
+     "shown": "221,632",
+     "what": "usable waits Apr–Nov 2025",
+     "query": "221,632",
+     "ok": true
+    },
+    {
+     "where": "rows",
+     "shown": "220,682",
+     "what": "usable waits Apr–Nov 2026",
+     "query": "220,682",
+     "ok": true
+    },
+    {
+     "where": "rows",
+     "shown": "2025",
+     "what": "year",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "rows",
+     "shown": "2026",
+     "what": "year",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "note 1",
+     "shown": "26%",
+     "what": "nothing to pick up, % of requests, Apr–Nov 2025",
+     "query": "25.7774",
+     "ok": true
+    },
+    {
+     "where": "note 1",
+     "shown": "27%",
+     "what": "nothing to pick up, % of requests, Apr–Nov 2026",
+     "query": "26.6268",
+     "ok": true
+    },
+    {
+     "where": "note 1",
+     "shown": "2025",
+     "what": "year",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "note 1",
+     "shown": "2026",
+     "what": "year",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "note 2",
+     "shown": "2025",
+     "what": "first day of data (2025-03-28)",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "note 3",
+     "shown": "Fewer than 1%",
+     "what": "claim",
+     "query": "1,847 of 320,884 = 0.58% still open, Apr–Nov 2026",
+     "ok": true
+    },
+    {
+     "where": "note 3",
+     "shown": "2026",
+     "what": "year",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "dates",
+     "shown": "2025",
+     "what": "year",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "dates",
+     "shown": "2026",
+     "what": "year",
+     "query": "—",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "graffiti",
+   "benchmark_q": 9,
+   "badge": "warn",
+   "question": "Is graffiti getting worse lately?",
+   "answer": "Reports are down about 11% citywide. Outside Council District 1, where online reports are filed over and over, they fell about 26%.",
+   "chart_title": "Resident graffiti reports, April to November",
+   "notes": [
+    "Fewer reports does not prove there is less graffiti.",
+    "Much of the District 1 total is repeat online filing. We do not know who files it.",
+    "City crews began logging their own graffiti jobs in March 2026. Those are left out so the years compare fairly."
+   ],
+   "dates": "April to November, 2025 and 2026",
+   "rows": "143,411 in 2025 and 128,199 in 2026",
+   "review": "The AI reviewer approved the first draft.",
+   "queries": {
+    "by_area": {
+     "purpose": "Year-over-year graffiti requests (resident reports) Apr–Nov, CD1 vs rest",
+     "sql": "WITH yearly AS (\n    SELECT\n        year(CreatedDate) AS yr,\n        CASE WHEN CD = 1 THEN 'CD1' ELSE 'Rest of LA' END AS area,\n        count(*) AS requests\n    FROM resident_cases\n    WHERE RequestType = 'Graffiti Removal'\n      AND CreatedDate >= '2025-04-01'\n      AND CreatedDate < '2026-12-01'\n      AND month(CreatedDate) BETWEEN 4 AND 11  -- Apr through Nov\n    GROUP BY 1, 2\n)\nSELECT yr, area, requests\nFROM yearly\nORDER BY yr, area;",
+     "columns": [
+      "yr",
+      "area",
+      "requests"
+     ],
+     "rows": [
+      [
+       2025,
+       "CD1",
+       50890
+      ],
+      [
+       2025,
+       "Rest of LA",
+       92521
+      ],
+      [
+       2026,
+       "CD1",
+       59841
+      ],
+      [
+       2026,
+       "Rest of LA",
+       68358
+      ]
+     ],
+     "row_count": 4
+    },
+    "total": {
+     "purpose": "Total graffiti requests (resident reports) Apr–Nov year-over-year",
+     "sql": "SELECT\n    year(CreatedDate) AS yr,\n    count(*) AS total_requests\nFROM resident_cases\nWHERE RequestType = 'Graffiti Removal'\n  AND CreatedDate >= '2025-04-01'\n  AND CreatedDate < '2026-12-01'\n  AND month(CreatedDate) BETWEEN 4 AND 11\nGROUP BY 1\nORDER BY 1;",
+     "columns": [
+      "yr",
+      "total_requests"
+     ],
+     "rows": [
+      [
+       2025,
+       143411
+      ],
+      [
+       2026,
+       128199
+      ]
+     ],
+     "row_count": 2
+    }
+   },
+   "sql": [
+    "WITH yearly AS (\n    SELECT\n        year(CreatedDate) AS yr,\n        CASE WHEN CD = 1 THEN 'CD1' ELSE 'Rest of LA' END AS area,\n        count(*) AS requests\n    FROM resident_cases\n    WHERE RequestType = 'Graffiti Removal'\n      AND CreatedDate >= '2025-04-01'\n      AND CreatedDate < '2026-12-01'\n      AND month(CreatedDate) BETWEEN 4 AND 11  -- Apr through Nov\n    GROUP BY 1, 2\n)\nSELECT yr, area, requests\nFROM yearly\nORDER BY yr, area;"
+   ],
+   "chart": {
+    "title": "Resident graffiti reports, April to November",
+    "unit": "count",
+    "groups": [
+     {
+      "name": "All of LA",
+      "note": "Down 10.6%",
+      "bars": [
+       {
+        "key": "2025",
+        "value": 143411
+       },
+       {
+        "key": "2026",
+        "value": 128199
+       }
+      ]
+     },
+     {
+      "name": "Council District 1",
+      "note": "Up 17.6%",
+      "bars": [
+       {
+        "key": "2025",
+        "value": 50890
+       },
+       {
+        "key": "2026",
+        "value": 59841
+       }
+      ]
+     },
+     {
+      "name": "Rest of LA",
+      "note": "Down 26.1%",
+      "bars": [
+       {
+        "key": "2025",
+        "value": 92521
+       },
+       {
+        "key": "2026",
+        "value": 68358
+       }
+      ]
+     }
+    ]
+   },
+   "checks": [
+    {
+     "where": "chart note All of LA",
+     "shown": "10.6%",
+     "what": "All of LA change, %",
+     "query": "10.6073",
+     "ok": true
+    },
+    {
+     "where": "chart note All of LA",
+     "shown": "Down",
+     "what": "claim",
+     "query": "143,411 → 128,199",
+     "ok": true
+    },
+    {
+     "where": "chart note Council District 1",
+     "shown": "17.6%",
+     "what": "Council District 1 change, %",
+     "query": "17.5889",
+     "ok": true
+    },
+    {
+     "where": "chart note Council District 1",
+     "shown": "Up",
+     "what": "claim",
+     "query": "50,890 → 59,841",
+     "ok": true
+    },
+    {
+     "where": "chart note Rest of LA",
+     "shown": "26.1%",
+     "what": "Rest of LA change, %",
+     "query": "26.1162",
+     "ok": true
+    },
+    {
+     "where": "chart note Rest of LA",
+     "shown": "Down",
+     "what": "claim",
+     "query": "92,521 → 68,358",
+     "ok": true
+    },
+    {
+     "where": "answer",
+     "shown": "11%",
+     "what": "all of LA change, % (\"down about 11%\")",
+     "query": "10.6073",
+     "ok": true
+    },
+    {
+     "where": "answer",
+     "shown": "down about 11% citywide",
+     "what": "claim",
+     "query": "143,411 → 128,199",
+     "ok": true
+    },
+    {
+     "where": "answer",
+     "shown": "1",
+     "what": "Council District 1 (the query's CD = 1)",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "answer",
+     "shown": "26%",
+     "what": "rest of LA change, % (\"fell about 26%\")",
+     "query": "26.1162",
+     "ok": true
+    },
+    {
+     "where": "rows",
+     "shown": "143,411",
+     "what": "all of LA, Apr–Nov 2025",
+     "query": "143,411",
+     "ok": true
+    },
+    {
+     "where": "rows",
+     "shown": "128,199",
+     "what": "all of LA, Apr–Nov 2026",
+     "query": "128,199",
+     "ok": true
+    },
+    {
+     "where": "rows",
+     "shown": "2025",
+     "what": "year",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "rows",
+     "shown": "2026",
+     "what": "year",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "note 2",
+     "shown": "1",
+     "what": "Council District 1",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "note 3",
+     "shown": "2026",
+     "what": "crews started logging their own jobs in March 2026 (quirks.md §2)",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "dates",
+     "shown": "2025",
+     "what": "year",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "dates",
+     "shown": "2026",
+     "what": "year",
+     "query": "—",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "trash_near_me",
+   "benchmark_q": 12,
+   "badge": "ask",
+   "query_source_q": 10,
+   "question": "How bad is the trash thing near me?",
+   "answer": "That could mean a few different things. Is it dumped trash, a missed bulky-item pickup, or an overflowing public bin? And which area should I check?",
+   "reply": "Dumped trash, in Van Nuys",
+   "follow": {
+    "badge": "ok",
+    "answer": "It is the biggest complaint in Van Nuys. Residents reported illegal dumping 28,967 times since late March 2025, about 60% of all complaints there."
+   },
+   "chart_title": "Top five complaints in Van Nuys",
+   "notes": [
+    "Van Nuys here means the Van Nuys Neighborhood Council area.",
+    "Booked bulky-item pickups are a separate service and are not counted."
+   ],
+   "dates": "March 28, 2025 to December 21, 2026",
+   "rows": "48,102 complaints in Van Nuys",
+   "review": "The numbers come from the saved question about the top complaints in Van Nuys. The AI reviewer approved its first draft.",
+   "queries": {
+    "top10": {
+     "purpose": "Top complaint types in Van Nuys neighborhood council",
+     "sql": "SELECT RequestType, count(*) AS complaints\nFROM resident_complaints\nWHERE NCName = 'VAN NUYS NC'\nGROUP BY RequestType\nORDER BY complaints DESC\nLIMIT 10;",
+     "columns": [
+      "RequestType",
+      "complaints"
+     ],
+     "rows": [
+      [
+       "Illegal Dumping Item Pickup",
+       28967
+      ],
+      [
+       "Graffiti Removal",
+       6761
+      ],
+      [
+       "Homeless Encampment",
+       3139
+      ],
+      [
+       "Street Pavement Issues",
+       1833
+      ],
+      [
+       "Dead Animal Removal",
+       1186
+      ],
+      [
+       "Landscape Maintenance",
+       788
+      ],
+      [
+       "Streetlight Repair Services",
+       729
+      ],
+      [
+       "Tree Emergency",
+       482
+      ],
+      [
+       "Obstructions",
+       446
+      ],
+      [
+       "Tree Obstruction",
+       402
+      ]
+     ],
+     "row_count": 10
+    },
+    "total": {
+     "purpose": "Total complaints in Van Nuys NC for context",
+     "sql": "SELECT count(*) AS total_complaints\nFROM resident_complaints\nWHERE NCName = 'VAN NUYS NC';",
+     "columns": [
+      "total_complaints"
+     ],
+     "rows": [
+      [
+       48102
+      ]
+     ],
+     "row_count": 1
+    }
+   },
+   "sql": [
+    "SELECT RequestType, count(*) AS complaints\nFROM resident_complaints\nWHERE NCName = 'VAN NUYS NC'\nGROUP BY RequestType\nORDER BY complaints DESC\nLIMIT 10;",
+    "SELECT count(*) AS total_complaints\nFROM resident_complaints\nWHERE NCName = 'VAN NUYS NC';"
+   ],
+   "chart": {
+    "title": "Top five complaints in Van Nuys",
+    "unit": "count",
+    "groups": [
+     {
+      "name": "Illegal dumping",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 28967
+       }
+      ]
+     },
+     {
+      "name": "Graffiti",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 6761
+       }
+      ]
+     },
+     {
+      "name": "Homeless encampments",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 3139
+       }
+      ]
+     },
+     {
+      "name": "Street pavement",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 1833
+       }
+      ]
+     },
+     {
+      "name": "Dead animals",
+      "note": "",
+      "bars": [
+       {
+        "key": "",
+        "value": 1186
+       }
+      ]
+     }
+    ]
+   },
+   "checks": [
+    {
+     "where": "follow answer",
+     "shown": "It is the biggest complaint in Van Nuys",
+     "what": "claim",
+     "query": "first row: Illegal Dumping Item Pickup",
+     "ok": true
+    },
+    {
+     "where": "follow answer",
+     "shown": "28,967",
+     "what": "illegal dumping complaints, Van Nuys NC",
+     "query": "28,967",
+     "ok": true
+    },
+    {
+     "where": "follow answer",
+     "shown": "60%",
+     "what": "illegal dumping share of Van Nuys complaints, %",
+     "query": "60.2199",
+     "ok": true
+    },
+    {
+     "where": "follow answer",
+     "shown": "2025",
+     "what": "first day of data (2025-03-28): late March 2025",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "rows",
+     "shown": "48,102",
+     "what": "all complaints, Van Nuys NC",
+     "query": "48,102",
+     "ok": true
+    },
+    {
+     "where": "note 1",
+     "shown": "Van Nuys Neighborhood Council",
+     "what": "both queries filter NCName = 'VAN NUYS NC'",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "dates",
+     "shown": "28",
+     "what": "first day of data (2025-03-28); the queries have no date filter",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "dates",
+     "shown": "2025",
+     "what": "first day of data (2025-03-28)",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "dates",
+     "shown": "21",
+     "what": "last day of data (2026-12-21)",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "dates",
+     "shown": "2026",
+     "what": "last day of data (2026-12-21)",
+     "query": "—",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "crime",
+   "benchmark_q": 15,
+   "badge": "no",
+   "question": "Has crime gone up in Hollywood since 2022?",
+   "answer": "I only have 311 service requests, which do not include crime. They also start in March 2025.",
+   "notes_title": "What I can tell you about Hollywood",
+   "notes": [
+    "How many homeless encampment reports were made there",
+    "The most common complaints, such as graffiti and illegal dumping",
+    "How the number of 311 requests has changed since spring 2025"
+   ],
+   "queries": {},
+   "sql": [],
+   "checks": [
+    {
+     "where": "answer",
+     "shown": "311",
+     "what": "the dataset's name",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "answer",
+     "shown": "2025",
+     "what": "first day of data (2025-03-28): March 2025",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "note 3",
+     "shown": "311",
+     "what": "the dataset's name",
+     "query": "—",
+     "ok": true
+    },
+    {
+     "where": "note 3",
+     "shown": "2025",
+     "what": "first day of data (2025-03-28): spring 2025",
+     "query": "—",
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

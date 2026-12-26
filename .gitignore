@@ -1,0 +1,21 @@
+# Python
+.venv/
+.conda-py311/
+__pycache__/
+*.pyc
+
+# Data (re-download with the export URLs in README.md, rebuild with scripts/load_duckdb.py)
+data/raw/
+*.duckdb
+*.duckdb.wal
+
+# OS
+.DS_Store
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Personal scratch queries (kept locally, never committed)
+benchmark/scratch.sql

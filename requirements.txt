@@ -1,0 +1,10 @@
+anthropic==2.23.0
+duckdb==2.0.1
+langchain-google-genai==4.6.1
+langchain-nvidia-ai-endpoints==1.5.0
+langchain-openrouter==0.3.1
+openrouter==1.3.352            # pinned: llm.py turns its own retries off through its retry config
+langgraph==1.3.5
+pytest==9.2.0
+python-dotenv==1.2.4
+streamlit==1.69.0             # the app (app.py)

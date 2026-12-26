@@ -1,0 +1,13 @@
+# AskLA311 app theme (colours from the approved design)
+[theme]
+base = "light"
+primaryColor = "#1a73a8"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f3f4"
+textColor = "#1a1a19"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
